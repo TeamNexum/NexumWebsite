@@ -19,11 +19,12 @@ export const PAGES = [
   { path: `${B}/fr/confidentialite`, lang: 'fr' },
 ] as const;
 
-/** Champs d'un envoi multipart (FormData), tels que le service de formulaire les recevrait. */
+/** Champs d'un envoi (url-encodé ou multipart), tels que le service de formulaire les recevrait. */
 export function formFields(req: Request): Record<string, string> {
   const type = req.headers()['content-type'] ?? '';
-  const boundary = /boundary=(.+)$/.exec(type)?.[1];
   const raw = req.postData() ?? '';
+  if (type.startsWith('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(raw));
+  const boundary = /boundary=(.+)$/.exec(type)?.[1];
   const out: Record<string, string> = {};
   if (!boundary) return out;
   for (const part of raw.split(`--${boundary}`)) {

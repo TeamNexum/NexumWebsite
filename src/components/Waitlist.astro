@@ -191,7 +191,8 @@ const messages = {
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { Accept: 'application/json' },
-          body: data,
+          // Encodé comme un formulaire classique : Apps Script (form-backend/) ne lit pas le multipart.
+          body: new URLSearchParams(data as unknown as Record<string, string>),
           signal: abort.signal,
         });
         // 422 : le service refuse l'e-mail (Formspree). On le montre sur le champ plutôt qu'un message générique.
