@@ -398,6 +398,10 @@ export const fr: Dict = {
         p: 'Pour vous prévenir de l’ouverture de la bêta, vous proposer un entretien si vous l’avez accepté, et comprendre quels profils s’intéressent à Nexum. Base légale : votre consentement, donné en cochant la case du formulaire.',
       },
       {
+        h: 'Où',
+        p: 'Vos réponses sont enregistrées dans un tableur Google Sheets privé, sur le compte Google de l’équipe, et seuls les membres de l’équipe y ont accès.',
+      },
+      {
         h: 'Combien de temps',
         p: 'Jusqu’à la fin du projet EIP (été 2027) au plus tard, ou jusqu’à ce que vous demandiez leur suppression. Nous ne les vendons pas et ne les partageons avec personne en dehors de l’équipe.',
       },

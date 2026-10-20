@@ -396,6 +396,10 @@ export const en = {
         p: 'To tell you when the beta opens, to offer you an interview if you agreed, and to understand which profiles are interested in Nexum. Legal basis: your consent, given by ticking the box on the form.',
       },
       {
+        h: 'Where',
+        p: 'Your answers are stored in a private Google Sheets spreadsheet, in the team’s Google account, and only team members can access it.',
+      },
+      {
         h: 'How long',
         p: 'Until the end of the EIP project (summer 2027) at the latest, or until you ask us to delete them. We do not sell them and do not share them with anyone outside the team.',
       },
