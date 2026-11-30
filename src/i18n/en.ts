@@ -194,7 +194,7 @@ export const en = {
       },
       {
         q: 'What do you do with my data?',
-        a: 'Your modes are stored on your machine. If you sign up for the beta, we keep your email and answers only to contact you again. Details on the privacy page.',
+        a: 'Your modes are stored on your machine. They only reach our server if you create an account to sync them, which is optional. If you sign up for the beta, we keep your email and answers only to contact you again. Details on the privacy page.',
       },
     ],
   },

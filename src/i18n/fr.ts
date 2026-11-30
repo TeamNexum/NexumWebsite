@@ -196,7 +196,7 @@ export const fr: Dict = {
       },
       {
         q: 'Que faites-vous de mes données ?',
-        a: 'Vos modes sont stockés sur votre machine. Si vous vous inscrivez à la bêta, nous gardons votre e-mail et vos réponses uniquement pour vous recontacter. Détails dans la page confidentialité.',
+        a: 'Vos modes sont stockés sur votre machine. Ils ne partent sur notre serveur que si vous créez un compte pour les synchroniser, ce qui est facultatif. Si vous vous inscrivez à la bêta, nous gardons votre e-mail et vos réponses uniquement pour vous recontacter. Détails dans la page confidentialité.',
       },
     ],
   },
