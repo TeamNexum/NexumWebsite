@@ -184,7 +184,7 @@ export const fr: Dict = {
       },
       {
         q: 'Sur quels systèmes ?',
-        a: 'Nexum est une application de bureau pour Windows, macOS et Linux. Une appli mobile pour lancer vos modes à distance est prévue.',
+        a: 'Windows d’abord : la bêta tourne sous Windows 10 et 11. Les versions macOS et Linux sont prévues, puis une appli mobile pour lancer vos modes à distance. Détails sur la page d’installation.',
       },
       {
         q: 'Est-ce compatible avec les anti-cheats ?',

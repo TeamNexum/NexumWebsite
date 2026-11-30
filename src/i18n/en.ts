@@ -182,7 +182,7 @@ export const en = {
       },
       {
         q: 'Which systems?',
-        a: 'Nexum is a desktop app for Windows, macOS and Linux. A mobile app to launch your modes remotely is planned.',
+        a: 'Windows first: the beta runs on Windows 10 and 11. macOS and Linux versions are planned, then a mobile app to launch your modes remotely. See the install page for details.',
       },
       {
         q: 'Is it compatible with anti-cheats?',
