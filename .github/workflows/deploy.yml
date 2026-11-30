@@ -29,6 +29,8 @@ jobs:
         env:
           # Variable du dépôt (Settings → Secrets and variables → Actions → Variables).
           PUBLIC_FORM_ENDPOINT: ${{ vars.PUBLIC_FORM_ENDPOINT }}
+          # Lien public de l'installateur Windows. Vide : la page Installer renvoie vers l'inscription à la bêta.
+          PUBLIC_DOWNLOAD_URL: ${{ vars.PUBLIC_DOWNLOAD_URL }}
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

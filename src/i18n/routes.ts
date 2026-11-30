@@ -7,6 +7,7 @@ const prefix = (lang: Lang) => (lang === 'en' ? '' : 'fr/');
 
 const segmentDir: Record<Lang, string> = { en: 'for', fr: 'pour' };
 const privacyDir: Record<Lang, string> = { en: 'privacy', fr: 'confidentialite' };
+const installDir: Record<Lang, string> = { en: 'install', fr: 'installer' };
 
 /** Le `slug` du segment (joueurs, streamers, teletravail) reste la valeur du formulaire ; seule l'adresse change. */
 export const segmentSlugs: Record<Lang, Record<SegmentSlug, string>> = {
@@ -19,6 +20,7 @@ export const paths = {
   section: (lang: Lang, id: string) => url(`${prefix(lang)}#${id}`),
   segment: (lang: Lang, slug: SegmentSlug) => url(`${prefix(lang)}${segmentDir[lang]}/${segmentSlugs[lang][slug]}`),
   privacy: (lang: Lang) => url(`${prefix(lang)}${privacyDir[lang]}`),
+  install: (lang: Lang) => url(`${prefix(lang)}${installDir[lang]}`),
 };
 
 /** Les deux adresses d'une même page, pour le sélecteur de langue et les balises hreflang. */

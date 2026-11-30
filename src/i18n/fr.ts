@@ -21,7 +21,11 @@ export const fr: Dict = {
     mobile: 'Navigation (mobile)',
     menu: 'Menu',
     cta: 'Rejoindre la bêta',
+    install: 'Installer',
     language: 'Langue',
+    design: 'Apparence',
+    designs: { galaxie: 'Galaxie', aurora: 'Aurora' },
+    designHint: { galaxie: 'Galaxie : le ciel de nuit en pixels', aurora: 'Aurora : aurore boréale, texte sobre' },
     items: {
       how: 'Fonctionnement',
       modes: 'Modes',
@@ -35,6 +39,7 @@ export const fr: Dict = {
     audience: 'Pour qui',
     nexum: 'Nexum',
     join: 'Rejoindre la bêta',
+    install: 'Installer Nexum',
     github: 'GitHub',
     privacy: 'Confidentialité',
     credit: 'Projet EIP Epitech, conçu par {names}.',
@@ -52,6 +57,7 @@ export const fr: Dict = {
       { mode: 'Chill', what: 'Musique · Lumière tamisée' },
     ],
     primary: 'Rejoindre la bêta',
+    install: 'Installer Nexum',
     secondary: 'Essayer un mode',
   },
 
@@ -416,6 +422,48 @@ export const fr: Dict = {
       link: 'GitHub',
       after: '. Vous pouvez aussi saisir la CNIL (cnil.fr).',
     },
+    back: '← Retour à l’accueil',
+  },
+
+  install: {
+    lab: 'Installer',
+    title: 'Installer Nexum',
+    metaDescription: 'Téléchargez Nexum pour Windows, installez-le en trois minutes et lancez votre premier profil.',
+    lead: 'Nexum est en bêta fermée. L’installateur Windows est envoyé aux bêta-testeurs ; il sera téléchargeable ici dès qu’il sera public.',
+    platforms: [
+      { id: 'windows', name: 'Windows', detail: 'Windows 10 et 11, 64 bits', state: 'beta' },
+      { id: 'macos', name: 'macOS', detail: 'Apple silicon et Intel', state: 'planned' },
+      { id: 'linux', name: 'Linux', detail: '.deb et AppImage', state: 'planned' },
+    ],
+    tags: { beta: 'Bêta', planned: 'Prévu' },
+    download: 'Télécharger pour Windows',
+    soon: 'Rejoignez la bêta pour l’avoir',
+    later: 'Pas encore disponible',
+    stepsTitle: 'Trois minutes, trois étapes',
+    steps: [
+      {
+        title: 'Télécharger',
+        text: 'Récupérez l’installateur, Nexum_x.y.z_x64-setup.exe. Pas besoin de droits administrateur : Nexum s’installe pour votre compte seulement.',
+      },
+      {
+        title: 'Le lancer',
+        text: 'La bêta n’est pas encore signée : Windows affiche « Windows a protégé votre ordinateur ». Cliquez sur « Informations complémentaires », puis « Exécuter quand même ».',
+      },
+      {
+        title: 'Ouvrir Nexum',
+        text: 'Lancez-le depuis le menu Démarrer. Trois questions le préparent : pour quoi vous l’utilisez, son apparence (Galaxie ou Aurora) et le son et la luminosité de départ.',
+      },
+    ],
+    verifyTitle: 'Vérifier que le fichier est le nôtre',
+    verifyText: 'Chaque version est livrée avec son empreinte SHA-256. Dans PowerShell, lancez cette commande dans le dossier de téléchargement et comparez le résultat avec l’empreinte que nous vous donnons :',
+    verifyCmd: 'Get-FileHash .\\Nexum_x.y.z_x64-setup.exe',
+    needsTitle: 'Ce qu’il faut',
+    needs: [
+      'Windows 10 ou 11, 64 bits',
+      'Microsoft Edge WebView2 (déjà présent sous Windows 11 ; installé pour vous s’il manque)',
+    ],
+    removeTitle: 'Désinstaller',
+    removeText: 'Paramètres → Applications → Applications installées → Nexum → Désinstaller. Vos profils restent sur votre PC, sauf si vous avez créé un compte pour les synchroniser ; écrivez-nous et nous les supprimons.',
     back: '← Retour à l’accueil',
   },
 

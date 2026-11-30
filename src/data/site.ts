@@ -9,6 +9,8 @@ import { dict } from '../i18n';
 export const site = {
   name: 'Nexum',
   github: 'https://github.com/TeamNexum',
+  /** Lien public vers l'installateur Windows (variable PUBLIC_DOWNLOAD_URL). Vide : la page d'installation renvoie vers la bêta. */
+  download: (import.meta.env.PUBLIC_DOWNLOAD_URL ?? '').trim(),
 };
 
 // Équipe telle que présentée dans la direction artistique « Galaxie ».

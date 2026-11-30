@@ -12,11 +12,13 @@ export const PAGES = [
   { path: `${B}/for/streamers`, lang: 'en' },
   { path: `${B}/for/remote-work`, lang: 'en' },
   { path: `${B}/privacy`, lang: 'en' },
+  { path: `${B}/install`, lang: 'en' },
   { path: `${B}/fr/`, lang: 'fr' },
   { path: `${B}/fr/pour/joueurs`, lang: 'fr' },
   { path: `${B}/fr/pour/streamers`, lang: 'fr' },
   { path: `${B}/fr/pour/teletravail`, lang: 'fr' },
   { path: `${B}/fr/confidentialite`, lang: 'fr' },
+  { path: `${B}/fr/installer`, lang: 'fr' },
 ] as const;
 
 /** Champs d'un envoi (url-encodé ou multipart), tels que le service de formulaire les recevrait. */

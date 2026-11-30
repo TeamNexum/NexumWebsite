@@ -34,6 +34,7 @@ Plus de 80 tests, sur ordinateur et sur mobile (Chromium) : toutes les pages (la
 | Variable | Rôle |
 |---|---|
 | `PUBLIC_FORM_ENDPOINT` | URL qui reçoit le formulaire de la bêta (POST `FormData`, réponse JSON ; compatible Formspree). Vide : le bouton affiche « Inscriptions bientôt ouvertes ». |
+| `PUBLIC_DOWNLOAD_URL` | Lien **public** vers l'installateur Windows (page Installer). Vide : le bouton Windows renvoie vers l'inscription à la bêta. À mettre dans les variables du dépôt, comme `PUBLIC_FORM_ENDPOINT`. Les releases du dépôt Nexum sont privées : il faut un lien que tout le monde peut ouvrir. |
 | `SITE_URL` | URL publique (défaut `https://teamnexum.github.io`). |
 | `BASE_PATH` | Préfixe des pages (défaut `/NexumWebsite`, `/` avec un domaine perso). |
 

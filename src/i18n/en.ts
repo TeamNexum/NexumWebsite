@@ -19,7 +19,11 @@ export const en = {
     mobile: 'Navigation (mobile)',
     menu: 'Menu',
     cta: 'Join the beta',
+    install: 'Install',
     language: 'Language',
+    design: 'Look',
+    designs: { galaxie: 'Galaxie', aurora: 'Aurora' },
+    designHint: { galaxie: 'Galaxie: the pixel night sky', aurora: 'Aurora: northern lights, plain type' },
     items: {
       how: 'How it works',
       modes: 'Modes',
@@ -33,6 +37,7 @@ export const en = {
     audience: 'Use cases',
     nexum: 'Nexum',
     join: 'Join the beta',
+    install: 'Install Nexum',
     github: 'GitHub',
     privacy: 'Privacy',
     credit: 'EIP Epitech project, designed by {names}.',
@@ -50,6 +55,7 @@ export const en = {
       { mode: 'Chill', what: 'Music · Dimmed light' },
     ],
     primary: 'Join the beta',
+    install: 'Install Nexum',
     secondary: 'Try a mode',
   },
 
@@ -414,6 +420,48 @@ export const en = {
       link: 'GitHub',
       after: '. You can also contact your data protection authority (in France, the CNIL: cnil.fr).',
     },
+    back: '← Back to home',
+  },
+
+  install: {
+    lab: 'Install',
+    title: 'Install Nexum',
+    metaDescription: 'Download Nexum for Windows, install it in three minutes and launch your first profile.',
+    lead: 'Nexum is in closed beta. The Windows installer is sent to beta testers; it will be downloadable here as soon as it is public.',
+    platforms: [
+      { id: 'windows', name: 'Windows', detail: 'Windows 10 and 11, 64-bit', state: 'beta' },
+      { id: 'macos', name: 'macOS', detail: 'Apple silicon and Intel', state: 'planned' },
+      { id: 'linux', name: 'Linux', detail: '.deb and AppImage', state: 'planned' },
+    ],
+    tags: { beta: 'Beta', planned: 'Planned' },
+    download: 'Download for Windows',
+    soon: 'Join the beta to get it',
+    later: 'Not yet available',
+    stepsTitle: 'Three minutes, three steps',
+    steps: [
+      {
+        title: 'Download',
+        text: 'Get the installer, Nexum_x.y.z_x64-setup.exe. No administrator rights needed: Nexum installs for your account only.',
+      },
+      {
+        title: 'Run it',
+        text: 'The beta is not signed yet, so Windows shows “Windows protected your PC”. Click “More info”, then “Run anyway”.',
+      },
+      {
+        title: 'Open Nexum',
+        text: 'Start it from the Start menu. Three questions set it up: what you use it for, its look (Galaxie or Aurora) and your starting sound and brightness.',
+      },
+    ],
+    verifyTitle: 'Check the file is ours',
+    verifyText: 'Each release comes with its SHA-256 fingerprint. In PowerShell, run this command in the download folder and compare the result with the fingerprint we give you:',
+    verifyCmd: 'Get-FileHash .\\Nexum_x.y.z_x64-setup.exe',
+    needsTitle: 'What you need',
+    needs: [
+      'Windows 10 or 11, 64-bit',
+      'Microsoft Edge WebView2 (already on Windows 11; installed for you if missing)',
+    ],
+    removeTitle: 'Uninstall',
+    removeText: 'Settings → Apps → Installed apps → Nexum → Uninstall. Your profiles stay on your PC unless you created an account to sync them; write to us and we delete them.',
     back: '← Back to home',
   },
 

@@ -1,0 +1,216 @@
+---
+// Page d'installation, commune aux deux langues (src/pages/install.astro, src/pages/fr/installer.astro).
+// Tant que PUBLIC_DOWNLOAD_URL est vide (bêta fermée), le bouton de téléchargement renvoie vers l'inscription à la bêta.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { dict, type Lang } from '../i18n';
+import { paths } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = dict[lang].install;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Base lang={lang} alt={{ en: paths.install('en'), fr: paths.install('fr') }} title={t.title} description={t.metaDescription}>
+  <article class="wrap page">
+    <header class="sec-head">
+      <p class="lab">{t.lab}</p>
+      <h1>{t.title}</h1>
+      <p class="lead">{t.lead}</p>
+    </header>
+
+    <ul class="platforms">
+      {
+        t.platforms.map((p) => (
+          <li class="panel platform" data-platform={p.id}>
+            <div class="head">
+              <h2>{p.name}</h2>
+              <span class:list={['tag', { plain: p.state !== 'beta' }]}>{t.tags[p.state as 'beta' | 'planned']}</span>
+            </div>
+            <p class="muted">{p.detail}</p>
+            {p.state === 'beta' ? (
+              site.download ? (
+                <a class="btn btn-primary" href={site.download} rel="noopener" data-download>
+                  {t.download}
+                </a>
+              ) : (
+                <a class="btn btn-primary" href={paths.section(lang, 'beta')} data-download>
+                  {t.soon}
+                </a>
+              )
+            ) : (
+              <span class="btn" aria-disabled="true">
+                {t.later}
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="block">
+      <h2>{t.stepsTitle}</h2>
+      <ol class="steps">
+        {
+          t.steps.map((s, i) => (
+            <li>
+              <span class="pn">{num(i)}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block two">
+      <div>
+        <h2>{t.verifyTitle}</h2>
+        <p>{t.verifyText}</p>
+        <pre class="panel"><code>{t.verifyCmd}</code></pre>
+      </div>
+      <div>
+        <h2>{t.needsTitle}</h2>
+        <ul class="needs">{t.needs.map((n) => <li>{n}</li>)}</ul>
+        <h2 class="gap">{t.removeTitle}</h2>
+        <p>{t.removeText}</p>
+      </div>
+    </section>
+
+    <p class="back"><a href={paths.home(lang)}>{t.back}</a></p>
+  </article>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: clip; /* le voile de .sec-head déborde volontairement : il ne doit pas élargir la page */
+    gap: clamp(40px, 6vw, 64px);
+    padding-block: clamp(56px, 9vw, 104px);
+  }
+
+  .sec-head {
+    margin-bottom: 0;
+  }
+
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .platform {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    padding: 26px 24px 24px;
+  }
+
+  .platform .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .platform h2 {
+    font-size: clamp(14px, 1.5vw, 17px);
+  }
+
+  .platform .btn {
+    justify-self: start;
+    margin-top: 10px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .platform .btn[aria-disabled] {
+    opacity: 0.55;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .block {
+    display: grid;
+    gap: 22px;
+  }
+
+  .block h2 {
+    font-size: clamp(14px, 1.6vw, 18px);
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .pn {
+    font: 700 12px/1 var(--font-label);
+    letter-spacing: 0.1em;
+    color: rgb(var(--tint));
+  }
+
+  .steps p,
+  .two p,
+  .needs {
+    color: var(--soft);
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .two > div {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+  }
+
+  .two .gap {
+    margin-top: 16px;
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    font: 13px/1.5 var(--font-body);
+  }
+
+  .needs {
+    display: grid;
+    gap: 8px;
+    padding-left: 18px;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 860px) {
+    .platforms,
+    .steps,
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
