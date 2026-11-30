@@ -161,7 +161,7 @@ export const en = {
     title: 'Where Nexum stands.',
     intro: 'Nexum is an EIP student project at Epitech, built by {n} people: {names}. We build in public.',
     items: [
-      { when: 'Today', what: 'Desktop prototype: modes, sound, brightness, apps, Steam / Epic / GOG, Philips Hue.' },
+      { when: 'Today', what: 'Desktop prototype: modes, sound, brightness, launching and closing apps, Steam / Epic / GOG, Philips Hue. Guided first launch, English and French, two looks.' },
       { when: 'Autumn 2026', what: 'Interviews with gamers, streamers and remote workers to choose the next modes.' },
       { when: 'Winter 2026', what: 'Automatic triggers, voice control, first Spotify, Discord and OBS integrations.' },
       { when: '2027', what: 'Closed beta for subscribers, then gradual opening.' },
@@ -183,6 +183,10 @@ export const en = {
       {
         q: 'Which systems?',
         a: 'Windows first: the beta runs on Windows 10 and 11. macOS and Linux versions are planned, then a mobile app to launch your modes remotely. See the install page for details.',
+      },
+      {
+        q: 'What does the app look like?',
+        a: 'You pick its look at first launch: Galaxie, the pixel night sky of this site, or Aurora, northern lights with plainer type. The app speaks English and French, and a log shows the result of every action: done, failed with the reason, or unavailable on this PC.',
       },
       {
         q: 'Is it compatible with anti-cheats?',

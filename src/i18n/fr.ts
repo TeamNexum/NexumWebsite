@@ -163,7 +163,7 @@ export const fr: Dict = {
     title: 'Où en est Nexum.',
     intro: 'Nexum est un projet étudiant EIP à Epitech, construit par {n} personnes : {names}. Nous avançons en public.',
     items: [
-      { when: 'Aujourd’hui', what: 'Prototype sur ordinateur : modes, son, luminosité, applis, Steam / Epic / GOG, Philips Hue.' },
+      { when: 'Aujourd’hui', what: 'Prototype sur ordinateur : modes, son, luminosité, ouverture et fermeture d’applis, Steam / Epic / GOG, Philips Hue. Premier lancement guidé, français et anglais, deux apparences.' },
       { when: 'Automne 2026', what: 'Entretiens avec des joueurs, streamers et télétravailleurs pour choisir les prochains modes.' },
       { when: 'Hiver 2026', what: 'Déclencheurs automatiques, commande vocale, premières intégrations Spotify, Discord et OBS.' },
       { when: '2027', what: 'Bêta fermée pour les inscrits, puis ouverture progressive.' },
@@ -185,6 +185,10 @@ export const fr: Dict = {
       {
         q: 'Sur quels systèmes ?',
         a: 'Windows d’abord : la bêta tourne sous Windows 10 et 11. Les versions macOS et Linux sont prévues, puis une appli mobile pour lancer vos modes à distance. Détails sur la page d’installation.',
+      },
+      {
+        q: 'À quoi ressemble l’application ?',
+        a: 'Vous choisissez son apparence au premier lancement : Galaxie, le ciel de nuit en pixels de ce site, ou Aurora, une aurore boréale avec un texte plus sobre. L’application parle français et anglais, et un journal affiche le résultat de chaque action : réussie, en échec avec la raison, ou indisponible sur ce PC.',
       },
       {
         q: 'Est-ce compatible avec les anti-cheats ?',
