@@ -5,12 +5,6 @@ import '@fontsource/silkscreen/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/jetbrains-mono/700.css';
-import '@fontsource/schibsted-grotesk/400.css';
-import '@fontsource/schibsted-grotesk/500.css';
-import '@fontsource/schibsted-grotesk/600.css';
-import '@fontsource/schibsted-grotesk/700.css';
-import '@fontsource/schibsted-grotesk/800.css';
-import '../styles/aurora.css';
 import '../styles/global.css';
 import Sky from '../components/Sky.astro';
 import Header from '../components/Header.astro';
@@ -41,7 +35,7 @@ const abs = (path: string) => new URL(path, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang} data-design="galaxie" style={`--tint:${tint.join(',')}`}>
+<html lang={lang} style={`--tint:${tint.join(',')}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,12 +61,6 @@ const abs = (path: string) => new URL(path, Astro.site).href;
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={abs(url(image))} />
     <meta name="theme-color" content="#000000" />
-    <script is:inline>
-      // Apparence choisie (Galaxie par défaut, ou Aurora), posée avant l'affichage pour éviter un éclair de l'autre thème.
-      try {
-        if (localStorage.getItem('nexum-design') === 'aurora') document.documentElement.dataset.design = 'aurora';
-      } catch (e) {}
-    </script>
     <script is:inline>
       // Apparition au défilement : activée seulement avec JavaScript et sans « réduire les animations ».
       // Si le script de page n'a pas démarré au bout de 3 s, tout redevient visible.

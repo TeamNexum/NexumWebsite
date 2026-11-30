@@ -21,9 +21,6 @@ export const en = {
     cta: 'Join the beta',
     install: 'Install',
     language: 'Language',
-    design: 'Look',
-    designs: { galaxie: 'Galaxie', aurora: 'Aurora' },
-    designHint: { galaxie: 'Galaxie: the pixel night sky', aurora: 'Aurora: northern lights, plain type' },
     items: {
       how: 'How it works',
       modes: 'Modes',

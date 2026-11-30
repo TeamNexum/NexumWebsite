@@ -23,9 +23,6 @@ export const fr: Dict = {
     cta: 'Rejoindre la bêta',
     install: 'Installer',
     language: 'Langue',
-    design: 'Apparence',
-    designs: { galaxie: 'Galaxie', aurora: 'Aurora' },
-    designHint: { galaxie: 'Galaxie : le ciel de nuit en pixels', aurora: 'Aurora : aurore boréale, texte sobre' },
     items: {
       how: 'Fonctionnement',
       modes: 'Modes',
