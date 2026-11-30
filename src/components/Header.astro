@@ -10,6 +10,7 @@ interface Props {
 
 const { lang, alt } = Astro.props;
 const t = dict[lang].nav;
+const designs = ['galaxie', 'aurora'] as const;
 
 // Le numéro est celui de la section sur la page d'accueil.
 const links = [
@@ -32,6 +33,16 @@ const links = [
     </nav>
 
     <div class="nr">
+      <div class="design" role="group" aria-label={t.design}>
+        {
+          designs.map((d) => (
+            <button type="button" data-design-pick={d} aria-label={t.designs[d]} aria-pressed={d === 'galaxie' ? 'true' : 'false'} title={t.designHint[d]}>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="name">{t.designs[d]}</span>
+            </button>
+          ))
+        }
+      </div>
       <div class="lang" role="group" aria-label={t.language}>
         {
           langs.map((l) =>
@@ -43,6 +54,7 @@ const links = [
           )
         }
       </div>
+      <a class="btn install" href={paths.install(lang)}>{t.install}</a>
       <a class="btn btn-primary cta" href={paths.section(lang, 'beta')}>{t.cta}</a>
       <details class="menu">
         <summary aria-label={t.menu}><span>{t.menu}</span></summary>
@@ -50,6 +62,17 @@ const links = [
           {links.map((l) => (
             <a href={paths.section(lang, l.id)}><i>{l.n}</i>{l.label}</a>
           ))}
+          <a href={paths.install(lang)}><i>→</i>{t.install}</a>
+          <div class="design in-sheet" role="group" aria-label={t.design}>
+            {
+              designs.map((d) => (
+                <button type="button" data-design-pick={d} aria-pressed={d === 'galaxie' ? 'true' : 'false'}>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span>{t.designs[d]}</span>
+                </button>
+              ))
+            }
+          </div>
         </nav>
       </details>
     </div>
@@ -91,6 +114,28 @@ const links = [
     });
   }
 
+  // Apparence du site : Galaxie (ciel pixel, par défaut) ou Aurora (aurore boréale), comme les deux thèmes de l'application.
+  // Le script du <head> pose data-design avant l'affichage ; ici on synchronise les boutons et on enregistre le choix.
+  const picks = [...document.querySelectorAll<HTMLButtonElement>('[data-design-pick]')];
+  const showDesign = () => {
+    const current = document.documentElement.dataset.design ?? 'galaxie';
+    for (const b of picks) b.setAttribute('aria-pressed', String(b.dataset.designPick === current));
+  };
+  for (const b of picks) {
+    b.addEventListener('click', () => {
+      const design = b.dataset.designPick!;
+      document.documentElement.dataset.design = design;
+      try {
+        localStorage.setItem('nexum-design', design);
+      } catch {
+        // Stockage indisponible : le choix vaut pour cette page seulement.
+      }
+      showDesign();
+      document.dispatchEvent(new CustomEvent('nexum:design', { detail: design }));
+    });
+  }
+  showDesign();
+
   // Menu mobile : se ferme au choix d'un lien, ou d'un clic ailleurs.
   const menu = document.querySelector<HTMLDetailsElement>('.top details.menu');
   menu?.addEventListener('click', (e) => {
@@ -127,8 +172,8 @@ const links = [
   .in {
     display: flex;
     align-items: center;
-    gap: 28px;
-    max-width: 1360px;
+    gap: 24px;
+    max-width: 1640px;
     height: 64px;
     margin: 0 auto;
     padding: 0 var(--gutter);
@@ -165,6 +210,7 @@ const links = [
     font: 700 12px/1 var(--font-label);
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--muted);
     text-decoration: none;
     transition: color 0.2s, background 0.2s;
@@ -247,6 +293,57 @@ const links = [
     color: #000;
   }
 
+  /* Choix d'apparence : deux cases, celle en cours en blanc, comme le sélecteur de langue. */
+  .design {
+    display: flex;
+    border: 1px solid var(--line-strong);
+    background: #000;
+  }
+
+  .design button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 10px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 700 11px/1 var(--font-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background var(--step-hover), color var(--step-hover);
+  }
+
+  .design button:hover {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+
+  .design button[aria-pressed='true'] {
+    background: #fff;
+    color: #000;
+  }
+
+  /* Pastille : un pixel violet pour Galaxie, une lueur verte pour Aurora. */
+  .design .dot {
+    width: 6px;
+    height: 6px;
+    background: rgb(150 90 255);
+  }
+
+  .design [data-design-pick='aurora'] .dot {
+    border-radius: 50%;
+    background: #76ffa8;
+    box-shadow: 0 0 6px #76ffa8;
+  }
+
+  .install {
+    min-height: 40px;
+    padding: 0 14px;
+    box-shadow: none;
+  }
+
   .cta {
     min-height: 40px;
     padding: 0 16px;
@@ -315,13 +412,60 @@ const links = [
     border-left-color: #fff;
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1640px) {
+    .tabs i {
+      display: none;
+    }
+
+    .tabs a {
+      padding: 0 10px;
+    }
+  }
+
+  @media (max-width: 1480px) {
+    .design .name {
+      display: none;
+    }
+
+    .design button {
+      padding: 0 13px;
+    }
+  }
+
+  /* Dans le menu mobile, le choix d'apparence n'apparaît que sur les petits écrans (il quitte alors la barre). */
+  .design.in-sheet {
+    display: none;
+    margin-top: 8px;
+  }
+
+  .design.in-sheet button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  @media (max-width: 1260px) {
     .tabs {
       display: none;
     }
 
     .menu {
       display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .install {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nr > .design {
+      display: none;
+    }
+
+    .design.in-sheet {
+      display: flex;
     }
   }
 

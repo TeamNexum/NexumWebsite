@@ -6,16 +6,28 @@
 <div class="sky" id="sky" aria-hidden="true">
   <canvas id="sky-main"></canvas>
   <canvas id="sky-twinkle"></canvas>
+  <canvas id="sky-aurora"></canvas>
 </div>
 
 <script>
   import { initSky } from '../scripts/sky';
+  import { initAurora } from '../scripts/aurora';
 
   const wrap = document.getElementById('sky');
   const main = document.getElementById('sky-main') as HTMLCanvasElement | null;
   const twinkle = document.getElementById('sky-twinkle') as HTMLCanvasElement | null;
   if (wrap && main && twinkle) {
-    initSky(wrap, main, twinkle, matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    initSky(wrap, main, twinkle, reduce);
+
+    // Thème Aurora : l'aurore boréale remplace la Voie lactée pixel (voir src/styles/aurora.css).
+    const aurora = document.getElementById('sky-aurora') as HTMLCanvasElement | null;
+    if (aurora) {
+      const isAurora = () => document.documentElement.dataset.design === 'aurora';
+      const sky = initAurora(aurora, reduce, isAurora);
+      sky.refresh();
+      document.addEventListener('nexum:design', () => sky.refresh());
+    }
 
     // Opacité : 0,85 en haut de page, 0,4 après environ 70 % de la hauteur d'écran.
     let frame = 0;
@@ -43,6 +55,11 @@
     pointer-events: none;
     opacity: 0.85;
     transition: transform 0.8s ease-out;
+  }
+
+  #sky-aurora {
+    display: none;
+    image-rendering: auto;
   }
 
   canvas {
