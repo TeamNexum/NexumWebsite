@@ -39,6 +39,7 @@ export const fr: Dict = {
     install: 'Installer Nexum',
     github: 'GitHub',
     privacy: 'Confidentialité',
+    legal: 'Mentions légales',
     credit: 'Projet EIP Epitech, conçu par {names}.',
     base: 'Nexum / Projet EIP Epitech',
   },
@@ -397,6 +398,10 @@ export const fr: Dict = {
     title: 'Vos données, en clair.',
     sections: [
       {
+        h: 'Qui est responsable',
+        p: 'L’équipe Nexum (Arnaud, Rares, Raphaël, Max et Enzo), étudiants d’Epitech dans le cadre de leur projet EIP. L’équipe n’est pas constituée en société. Contact : eipapp.nexum@gmail.com.',
+      },
+      {
         h: 'Ce que nous collectons',
         p: 'Uniquement ce que vous remplissez dans le formulaire de la bêta : votre e-mail, votre profil (joueur, streamer, télétravail…), votre réponse libre si vous en donnez une, votre accord pour un entretien, la page d’où vous venez et, le cas échéant, les paramètres de campagne (utm) du lien que vous avez suivi.',
       },
@@ -406,7 +411,7 @@ export const fr: Dict = {
       },
       {
         h: 'Où',
-        p: 'Vos réponses sont enregistrées dans un tableur Google Sheets privé, sur le compte Google de l’équipe, et seuls les membres de l’équipe y ont accès.',
+        p: 'Vos réponses sont enregistrées dans un tableur Google Sheets privé, sur le compte Google de l’équipe, et seuls les membres de l’équipe y ont accès. Google peut les stocker aux États-Unis ; ce transfert est encadré par le cadre de protection des données UE–États-Unis (Data Privacy Framework).',
       },
       {
         h: 'Combien de temps',
@@ -414,15 +419,42 @@ export const fr: Dict = {
       },
       {
         h: 'Ce site',
-        p: 'Le site ne pose pas de cookie publicitaire et n’utilise pas d’outil de mesure tiers. Les polices sont hébergées avec le site : aucune requête vers un service externe lorsque vous le consultez. Votre choix de langue est gardé dans votre navigateur, et nulle part ailleurs.',
+        p: 'Le site ne pose aucun cookie et n’utilise aucun outil de mesure. Les polices sont hébergées avec le site : aucune requête vers un autre service lorsque vous le consultez. Votre choix de langue est gardé dans votre navigateur, et nulle part ailleurs. Le site est hébergé par GitHub Pages (États-Unis), dont les serveurs enregistrent votre adresse IP dans leurs journaux techniques, pour la sécurité.',
       },
     ],
     rights: {
       h: 'Vos droits',
-      before: 'Vous pouvez consulter, corriger ou supprimer vos données, et retirer votre consentement à tout moment, en répondant à n’importe quel e-mail de l’équipe ou en nous écrivant via ',
-      link: 'GitHub',
-      after: '. Vous pouvez aussi saisir la CNIL (cnil.fr).',
+      before: 'Vous pouvez consulter, corriger ou supprimer vos données, et retirer votre consentement à tout moment, en écrivant à ',
+      link: 'eipapp.nexum@gmail.com',
+      after: ' ou en répondant à n’importe quel e-mail de l’équipe. Nous répondons sous un mois. Vous pouvez aussi saisir la CNIL (cnil.fr).',
     },
+    back: '← Retour à l’accueil',
+  },
+
+  legal: {
+    metaDescription: 'Éditeur et hébergeur du site Nexum.',
+    lab: 'Mentions légales',
+    title: 'Qui publie ce site.',
+    sections: [
+      {
+        h: 'Éditeur',
+        p: 'Nexum est un projet étudiant de l’EIP d’Epitech, mené par Arnaud, Rares, Raphaël, Max et Enzo. L’équipe n’est pas constituée en société. Contact : eipapp.nexum@gmail.com.',
+      },
+      {
+        h: 'Directeur de la publication',
+        p: 'L’équipe Nexum, joignable à eipapp.nexum@gmail.com.',
+      },
+      {
+        h: 'Hébergeur',
+        p: 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
+      },
+      {
+        h: 'Propriété intellectuelle',
+        p: 'Les textes, le logo et les visuels de ce site appartiennent à l’équipe Nexum. Merci de nous écrire avant de les réutiliser.',
+      },
+    ],
+    privacy: 'Pour vos données personnelles, voir la ',
+    privacyLink: 'politique de confidentialité',
     back: '← Retour à l’accueil',
   },
 

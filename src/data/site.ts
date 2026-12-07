@@ -9,6 +9,8 @@ import { dict } from '../i18n';
 export const site = {
   name: 'Nexum',
   github: 'https://github.com/TeamNexum',
+  /** Adresse de contact de l'équipe (mentions légales, confidentialité). */
+  email: 'eipapp.nexum@gmail.com',
   /** Lien public vers l'installateur Windows (variable PUBLIC_DOWNLOAD_URL). Vide : la page d'installation renvoie vers la bêta. */
   download: (import.meta.env.PUBLIC_DOWNLOAD_URL ?? '').trim(),
 };

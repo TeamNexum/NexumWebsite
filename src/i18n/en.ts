@@ -37,6 +37,7 @@ export const en = {
     install: 'Install Nexum',
     github: 'GitHub',
     privacy: 'Privacy',
+    legal: 'Legal notice',
     credit: 'EIP Epitech project, designed by {names}.',
     base: 'Nexum / EIP Epitech project',
   },
@@ -395,6 +396,10 @@ export const en = {
     title: 'Your data, plainly.',
     sections: [
       {
+        h: 'Who is responsible',
+        p: 'The Nexum team (Arnaud, Rares, Raphaël, Max and Enzo), students at Epitech working on their EIP project. The team is not a company. Contact: eipapp.nexum@gmail.com.',
+      },
+      {
         h: 'What we collect',
         p: 'Only what you fill in on the beta form: your email, your profile (gamer, streamer, remote work…), your free-text answer if you give one, your agreement to an interview, the page you came from and, where relevant, the campaign parameters (utm) of the link you followed.',
       },
@@ -404,7 +409,7 @@ export const en = {
       },
       {
         h: 'Where',
-        p: 'Your answers are stored in a private Google Sheets spreadsheet, in the team’s Google account, and only team members can access it.',
+        p: 'Your answers are stored in a private Google Sheets spreadsheet, in the team’s Google account, and only team members can access it. Google may store them in the United States; this transfer is covered by the EU–US Data Privacy Framework.',
       },
       {
         h: 'How long',
@@ -412,15 +417,42 @@ export const en = {
       },
       {
         h: 'This site',
-        p: 'The site sets no advertising cookies and uses no third-party analytics. Fonts are hosted with the site, so viewing it makes no request to an external service. Your language choice is kept in your browser and nowhere else.',
+        p: 'The site sets no cookies and uses no analytics. Fonts are hosted with the site, so viewing it makes no request to another service. Your language choice is kept in your browser and nowhere else. The site is hosted by GitHub Pages (United States), whose servers record your IP address in their technical logs for security.',
       },
     ],
     rights: {
       h: 'Your rights',
-      before: 'You can view, correct or delete your data, and withdraw your consent at any time, by replying to any email from the team or by writing to us via ',
-      link: 'GitHub',
-      after: '. You can also contact your data protection authority (in France, the CNIL: cnil.fr).',
+      before: 'You can view, correct or delete your data, and withdraw your consent at any time, by writing to ',
+      link: 'eipapp.nexum@gmail.com',
+      after: ' or replying to any email from the team. We answer within one month. You can also contact your data protection authority (in France, the CNIL: cnil.fr).',
     },
+    back: '← Back to home',
+  },
+
+  legal: {
+    metaDescription: 'Publisher and host of the Nexum website.',
+    lab: 'Legal notice',
+    title: 'Who publishes this site.',
+    sections: [
+      {
+        h: 'Publisher',
+        p: 'Nexum is a student project of Epitech’s EIP, run by Arnaud, Rares, Raphaël, Max and Enzo. The team is not a company. Contact: eipapp.nexum@gmail.com.',
+      },
+      {
+        h: 'Publication director',
+        p: 'The Nexum team, reachable at eipapp.nexum@gmail.com.',
+      },
+      {
+        h: 'Host',
+        p: 'GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.',
+      },
+      {
+        h: 'Intellectual property',
+        p: 'The texts, logo and visuals of this site belong to the Nexum team. Please write to us before reusing them.',
+      },
+    ],
+    privacy: 'For your personal data, see the ',
+    privacyLink: 'privacy policy',
     back: '← Back to home',
   },
 

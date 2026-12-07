@@ -28,7 +28,7 @@ const t = dict[lang].privacy;
 
     <h2>{t.rights.h}</h2>
     <p>
-      {t.rights.before}<a href={site.github} rel="noopener">{t.rights.link}</a>{t.rights.after}
+      {t.rights.before}<a href={`mailto:${site.email}`}>{t.rights.link}</a>{t.rights.after}
     </p>
 
     <p class="back"><a href={paths.home(lang)}>{t.back}</a></p>
